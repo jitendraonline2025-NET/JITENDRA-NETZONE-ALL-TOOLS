@@ -104,14 +104,14 @@
       margin-top: 6px;
     }
 
-    /* Square Buttons Grid */
+    /* Square Buttons Grid (3x2 on desktop) */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 195px));
+      grid-template-columns: repeat(3, 195px);
       justify-content: center;
       gap: 22px;
       width: 100%;
-      max-width: 1100px;
+      max-width: 720px;
     }
 
     /* Square Button Styling */
@@ -140,11 +140,12 @@
       animation: popIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .tool-btn:nth-child(1) { animation-delay: 0.08s; --accent: #3b82f6; --glow: rgba(59, 130, 246, 0.45); }
-    .tool-btn:nth-child(2) { animation-delay: 0.16s; --accent: #10b981; --glow: rgba(16, 185, 129, 0.45); }
-    .tool-btn:nth-child(3) { animation-delay: 0.24s; --accent: #f59e0b; --glow: rgba(245, 158, 11, 0.45); }
-    .tool-btn:nth-child(4) { animation-delay: 0.32s; --accent: #ec4899; --glow: rgba(236, 72, 153, 0.45); }
-    .tool-btn:nth-child(5) { animation-delay: 0.40s; --accent: #8b5cf6; --glow: rgba(139, 92, 246, 0.45); }
+    .tool-btn:nth-child(1) { animation-delay: 0.06s; --accent: #3b82f6; --glow: rgba(59, 130, 246, 0.45); }
+    .tool-btn:nth-child(2) { animation-delay: 0.12s; --accent: #10b981; --glow: rgba(16, 185, 129, 0.45); }
+    .tool-btn:nth-child(3) { animation-delay: 0.18s; --accent: #f59e0b; --glow: rgba(245, 158, 11, 0.45); }
+    .tool-btn:nth-child(4) { animation-delay: 0.24s; --accent: #ec4899; --glow: rgba(236, 72, 153, 0.45); }
+    .tool-btn:nth-child(5) { animation-delay: 0.30s; --accent: #8b5cf6; --glow: rgba(139, 92, 246, 0.45); }
+    .tool-btn:nth-child(6) { animation-delay: 0.36s; --accent: #06b6d4; --glow: rgba(6, 182, 212, 0.45); }
 
     /* Shimmer Sweep Effect */
     .tool-btn::before {
@@ -251,6 +252,7 @@
       transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 99;
       pointer-events: none;
+      white-space: nowrap;
     }
 
     .toast.show {
@@ -268,15 +270,21 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    @media (max-width: 460px) {
+    @media (max-width: 680px) {
       .grid {
         grid-template-columns: repeat(2, 1fr);
+        max-width: 420px;
         gap: 14px;
       }
       .tool-btn {
         width: 100%;
         height: 170px;
         border-radius: 20px;
+      }
+      .toast {
+        white-space: normal;
+        text-align: center;
+        width: 90%;
       }
     }
   </style>
@@ -331,6 +339,14 @@
       <div class="tool-title">Voter ID PDF Cropper</div>
       <div class="tool-sub">e-EPIC Card Cutter</div>
     </button>
+
+    <!-- 6. Bill Generator -->
+    <button class="tool-btn" onclick="openSingleTab(this, 'https://tirkeykiran986-tech.github.io/JITENDRA-NETZONE-BILL-RECEIPT-GENERATOR/', 'tab_billgen', 'Bill Generator')">
+      <span class="status-dot" title="Tab Status"></span>
+      <div class="icon-box">🧾</div>
+      <div class="tool-title">Bill Generator</div>
+      <div class="tool-sub">Customer Slip & Receipt</div>
+    </button>
   </main>
 
   <div id="toast" class="toast"></div>
@@ -375,7 +391,7 @@
     // Automatically remove green dot if user closes that tab
     setInterval(() => {
       const buttons = document.querySelectorAll(".tool-btn");
-      const keys = ["tab_agreement", "tab_jharsewa", "tab_passport", "tab_a4editor", "tab_voterid"];
+      const keys = ["tab_agreement", "tab_jharsewa", "tab_passport", "tab_a4editor", "tab_voterid", "tab_billgen"];
       keys.forEach((key, index) => {
         if (openedTabs[key] && openedTabs[key].closed) {
           delete openedTabs[key];
