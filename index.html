@@ -6,7 +6,7 @@
   <title>Jitendra Netzone — All-in-One CSC Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
 
   <style>
     * {
@@ -18,18 +18,32 @@
     body {
       min-height: 100vh;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: #070b14;
+      background: #040711;
       color: #f8fafc;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px 18px;
+      padding: 24px 16px;
       overflow-x: hidden;
       position: relative;
+      perspective: 1200px;
     }
 
-    /* Animated Ambient Background Blobs */
+    /* Animated Cyber Grid + Ambient Blobs */
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image: 
+        linear-gradient(rgba(59, 130, 246, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.06) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at center, black 40%, transparent 85%);
+      -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 85%);
+      pointer-events: none;
+    }
+
     .bg-glow {
       position: fixed;
       inset: 0;
@@ -42,35 +56,414 @@
     .bg-glow::after {
       content: "";
       position: absolute;
-      width: 420px;
-      height: 420px;
+      width: 460px;
+      height: 460px;
       border-radius: 50%;
-      filter: blur(110px);
-      opacity: 0.35;
+      filter: blur(120px);
+      opacity: 0.38;
       animation: floatGlow 10s ease-in-out infinite alternate;
     }
 
     .bg-glow::before {
-      background: #3b82f6;
-      top: -100px;
-      left: -80px;
+      background: #2563eb;
+      top: -120px;
+      left: -90px;
     }
 
     .bg-glow::after {
-      background: #8b5cf6;
-      bottom: -100px;
-      right: -80px;
+      background: #7c3aed;
+      bottom: -120px;
+      right: -90px;
       animation-delay: -5s;
     }
 
     @keyframes floatGlow {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(40px, 30px) scale(1.15); }
+      100% { transform: translate(45px, 35px) scale(1.18); }
     }
 
-    /* Header Section */
+    /* ================= CREATIVE HOLOGRAPHIC LOGIN CARD ================= */
+    .login-stage {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: stageEnter 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes stageEnter {
+      from { opacity: 0; transform: translateY(30px) scale(0.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .login-card {
+      position: relative;
+      width: 100%;
+      border-radius: 30px;
+      padding: 2px; /* Animated gradient border thickness */
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.65), rgba(139, 92, 246, 0.3), rgba(6, 182, 212, 0.65));
+      box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.85), 0 0 40px rgba(59, 130, 246, 0.18);
+      transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+      transform-style: preserve-3d;
+    }
+
+    .login-card.shake {
+      animation: shakeAnim 0.42s ease;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+    }
+
+    .login-card.unlocked {
+      background: linear-gradient(135deg, #10b981, #06b6d4);
+      box-shadow: 0 0 65px rgba(16, 185, 129, 0.55);
+      transform: scale(1.03);
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+
+    .login-inner {
+      position: relative;
+      background: rgba(10, 15, 29, 0.92);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-radius: 28px;
+      padding: 32px 28px 28px;
+      overflow: hidden;
+    }
+
+    /* Interactive Mouse Spotlight inside card */
+    .card-spotlight {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 20%), rgba(59, 130, 246, 0.16), transparent 70%);
+      transition: opacity 0.3s ease;
+    }
+
+    /* Top Status Bar inside Login */
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .live-dot-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+      animation: pulseRing 1.6s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.5; }
+      100% { transform: scale(0.95); opacity: 1; }
+    }
+
+    /* Rotating Biometric / Vault Emblem */
+    .vault-emblem {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px dashed rgba(96, 165, 250, 0.55);
+      animation: spinSlow 12s linear infinite;
+    }
+
+    .orbit-ring-2 {
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      border-top-color: #38bdf8;
+      border-bottom-color: #a855f7;
+      animation: spinReverse 4s linear infinite;
+    }
+
+    .vault-core {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.3), rgba(124, 58, 237, 0.3));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: inset 0 0 18px rgba(59, 130, 246, 0.4);
+      transition: all 0.4s ease;
+    }
+
+    .login-card.unlocked .vault-core {
+      background: rgba(16, 185, 129, 0.35);
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.6);
+      transform: scale(1.1);
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      to { transform: rotate(-360deg); }
+    }
+
+    .greeting-tag {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #60a5fa;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .login-title {
+      text-align: center;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #ffffff 30%, #93c5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .login-subtitle {
+      text-align: center;
+      font-size: 12.5px;
+      color: #94a3b8;
+      margin-top: 4px;
+      margin-bottom: 24px;
+    }
+
+    /* Floating Futuristic Inputs */
+    .field-group {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #94a3b8;
+      margin-bottom: 7px;
+    }
+
+    .input-shell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: rgba(4, 7, 17, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 15px;
+      transition: all 0.25s ease;
+    }
+
+    .input-shell:focus-within {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18), 0 8px 20px -6px rgba(56, 189, 248, 0.25);
+    }
+
+    .field-icon {
+      padding-left: 14px;
+      font-size: 16px;
+      opacity: 0.8;
+    }
+
+    .input-shell input {
+      width: 100%;
+      padding: 13px 12px;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      outline: none;
+    }
+
+    .input-shell input::placeholder {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: 0;
+      font-weight: 500;
+      color: #475569;
+      font-size: 13.5px;
+    }
+
+    .eye-btn {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      padding: 0 14px;
+      font-size: 16px;
+      transition: color 0.2s;
+    }
+
+    .eye-btn:hover {
+      color: #ffffff;
+    }
+
+    /* Animated Launch Button */
+    .unlock-btn {
+      position: relative;
+      width: 100%;
+      margin-top: 8px;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 50%, #0284c7 100%);
+      background-size: 200% auto;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 12px 28px -6px rgba(37, 99, 235, 0.65);
+      transition: all 0.35s ease;
+    }
+
+    .unlock-btn:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -6px rgba(56, 189, 248, 0.7);
+    }
+
+    .unlock-btn:active {
+      transform: scale(0.98);
+    }
+
+    .unlock-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-20deg);
+      animation: btnSweep 3.2s infinite;
+    }
+
+    @keyframes btnSweep {
+      0%, 60% { left: -100%; }
+      100% { left: 150%; }
+    }
+
+    .status-banner {
+      margin-top: 14px;
+      min-height: 20px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #f87171;
+    }
+
+    .status-banner.success {
+      color: #34d399;
+    }
+
+    .login-footer {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: #64748b;
+    }
+
+    /* ================= MAIN DASHBOARD STYLES ================= */
+    .dashboard-container {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .top-bar {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 50;
+    }
+
+    .date-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 12px;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .lock-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .lock-btn:hover {
+      background: rgba(239, 68, 68, 0.28);
+      color: #ffffff;
+    }
+
     .header {
       text-align: center;
+      margin-top: 24px;
       margin-bottom: 36px;
       animation: fadeDown 0.7s ease forwards;
     }
@@ -286,72 +679,273 @@
         text-align: center;
         width: 90%;
       }
+      .header {
+        margin-top: 44px;
+      }
     }
   </style>
 </head>
 <body>
 
+  <div class="cyber-grid"></div>
   <div class="bg-glow"></div>
 
-  <header class="header">
-    <div class="badge">CSC Digital Portal</div>
-    <h1>Jitendra Netzone</h1>
-    <p>Checkpost Naro, Ranchi • Click any square button to open</p>
-  </header>
+  <!-- ================= CREATIVE HOLOGRAPHIC LOGIN ================= -->
+  <section id="loginScreen" class="login-stage">
+    <div id="loginCard" class="login-card">
+      <div class="login-inner">
+        <div id="cardSpotlight" class="card-spotlight"></div>
 
-  <main class="grid">
-    <!-- 1. Land Agreement Maker -->
-    <button class="tool-btn" onclick="openSingleTab(this, 'https://tirkeykiran986-tech.github.io/Agreement-maker/', 'tab_agreement', 'Land Agreement Maker')">
-      <span class="status-dot" title="Tab Status"></span>
-      <div class="icon-box">📜</div>
-      <div class="tool-title">Land Agreement Maker</div>
-      <div class="tool-sub">Stamp & Legal Draft</div>
-    </button>
+        <!-- Top Live Terminal Bar -->
+        <div class="terminal-bar">
+          <div class="live-dot-wrap">
+            <span class="pulse-dot"></span>
+            <span>CSC-VLE GUARD</span>
+          </div>
+          <span id="liveClock">00:00:00</span>
+        </div>
 
-    <!-- 2. Jharsewa Cloud Register -->
-    <button class="tool-btn" onclick="openSingleTab(this, 'https://tirkeykiran986-tech.github.io/JHARSEWA-REGISTER-RECORD-JITENDRA-NETZONE/', 'tab_jharsewa', 'Jharsewa Cloud Register')">
-      <span class="status-dot" title="Tab Status"></span>
-      <div class="icon-box">☁️</div>
-      <div class="tool-title">Jharsewa Cloud Register</div>
-      <div class="tool-sub">Slip & Record Sync</div>
-    </button>
+        <!-- Rotating Biometric Vault Emblem -->
+        <div class="vault-emblem">
+          <div class="orbit-ring"></div>
+          <div class="orbit-ring-2"></div>
+          <div id="vaultIcon" class="vault-core">🛡️</div>
+        </div>
 
-    <!-- 3. Passport Photo Maker -->
-    <button class="tool-btn" onclick="openSingleTab(this, 'https://tirkeykiran986-tech.github.io/passport_photo/', 'tab_passport', 'Passport Photo Maker')">
-      <span class="status-dot" title="Tab Status"></span>
-      <div class="icon-box">🪪</div>
-      <div class="tool-title">Passport Photo Maker</div>
-      <div class="tool-sub">Instant Crop & Print</div>
-    </button>
+        <div id="greetingText" class="greeting-tag">WELCOME BACK</div>
+        <h2 class="login-title">Jitendra Netzone</h2>
+        <p class="login-subtitle">Din mein sirf ek baar security unlock karein</p>
 
-    <!-- 4. A4 Sheet Photo Editor -->
-    <button class="tool-btn" onclick="openSingleTab(this, 'https://tirkeykiran986-tech.github.io/A4-SHEET-PHOTO-EDITOR/', 'tab_a4editor', 'A4 Sheet Photo Editor')">
-      <span class="status-dot" title="Tab Status"></span>
-      <div class="icon-box">🖼️</div>
-      <div class="tool-title">A4 Sheet Photo Editor</div>
-      <div class="tool-sub">Multi-Photo Layout</div>
-    </button>
+        <form onsubmit="handleLogin(event)">
+          <div class="field-group">
+            <div class="field-label">
+              <span>Operator ID</span>
+              <span style="color:#38bdf8;">● REQUIRED</span>
+            </div>
+            <div class="input-shell">
+              <span class="field-icon">👤</span>
+              <input type="text" id="userId" placeholder="Enter Operator ID" autocomplete="off" required />
+            </div>
+          </div>
 
-    <!-- 5. Voter ID PDF Cropper -->
-    <button class="tool-btn" onclick="openSingleTab(this, 'https://tirkeykiran986-tech.github.io/voter-id-pdf-cropper/', 'tab_voterid', 'Voter ID PDF Cropper')">
-      <span class="status-dot" title="Tab Status"></span>
-      <div class="icon-box">🗳️</div>
-      <div class="tool-title">Voter ID PDF Cropper</div>
-      <div class="tool-sub">e-EPIC Card Cutter</div>
-    </button>
+          <div class="field-group">
+            <div class="field-label">
+              <span>Access Passkey</span>
+              <span style="color:#a855f7;">● 24H SESSION</span>
+            </div>
+            <div class="input-shell">
+              <span class="field-icon">🔑</span>
+              <input type="password" id="userPass" placeholder="Enter Passkey" required />
+              <button type="button" class="eye-btn" onclick="togglePassword()" title="Show/Hide Password">👁️</button>
+            </div>
+          </div>
 
-    <!-- 6. Bill Generator -->
-    <button class="tool-btn" onclick="openSingleTab(this, 'https://tirkeykiran986-tech.github.io/JITENDRA-NETZONE-BILL-RECEIPT-GENERATOR/', 'tab_billgen', 'Bill Generator')">
-      <span class="status-dot" title="Tab Status"></span>
-      <div class="icon-box">🧾</div>
-      <div class="tool-title">Bill Generator</div>
-      <div class="tool-sub">Customer Slip & Receipt</div>
-    </button>
-  </main>
+          <button type="submit" id="unlockBtn" class="unlock-btn">
+            <span>🚀 UNLOCK WORKSPACE</span>
+          </button>
+
+          <div id="statusBanner" class="status-banner"></div>
+        </form>
+
+        <div class="login-footer">
+          <span>📍 Checkpost Naro, Ranchi</span>
+          <span>Encrypted Local Session</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN DASHBOARD ================= -->
+  <div id="dashboard" class="dashboard-container">
+    <div class="top-bar">
+      <span id="todayBadge" class="date-pill"></span>
+      <button class="lock-btn" onclick="lockPortal()" title="Lock Portal">🔒 Lock</button>
+    </div>
+
+    <header class="header">
+      <div class="badge">CSC Digital Portal</div>
+      <h1>Jitendra Netzone</h1>
+      <p>Checkpost Naro, Ranchi • Click any square button to open</p>
+    </header>
+
+    <main class="grid">
+      <!-- 1. Land Agreement Maker -->
+      <button class="tool-btn" onclick="openSingleTab(this, 'https://tirkeykiran986-tech.github.io/Agreement-maker/', 'tab_agreement', 'Land Agreement Maker')">
+        <span class="status-dot" title="Tab Status"></span>
+        <div class="icon-box">📜</div>
+        <div class="tool-title">Land Agreement Maker</div>
+        <div class="tool-sub">Stamp & Legal Draft</div>
+      </button>
+
+      <!-- 2. Jharsewa Cloud Register -->
+      <button class="tool-btn" onclick="openSingleTab(this, 'https://tirkeykiran986-tech.github.io/JHARSEWA-REGISTER-RECORD-JITENDRA-NETZONE/', 'tab_jharsewa', 'Jharsewa Cloud Register')">
+        <span class="status-dot" title="Tab Status"></span>
+        <div class="icon-box">☁️</div>
+        <div class="tool-title">Jharsewa Cloud Register</div>
+        <div class="tool-sub">Slip & Record Sync</div>
+      </button>
+
+      <!-- 3. Passport Photo Maker -->
+      <button class="tool-btn" onclick="openSingleTab(this, 'https://tirkeykiran986-tech.github.io/passport_photo/', 'tab_passport', 'Passport Photo Maker')">
+        <span class="status-dot" title="Tab Status"></span>
+        <div class="icon-box">🪪</div>
+        <div class="tool-title">Passport Photo Maker</div>
+        <div class="tool-sub">Instant Crop & Print</div>
+      </button>
+
+      <!-- 4. A4 Sheet Photo Editor -->
+      <button class="tool-btn" onclick="openSingleTab(this, 'https://tirkeykiran986-tech.github.io/A4-SHEET-PHOTO-EDITOR/', 'tab_a4editor', 'A4 Sheet Photo Editor')">
+        <span class="status-dot" title="Tab Status"></span>
+        <div class="icon-box">🖼️</div>
+        <div class="tool-title">A4 Sheet Photo Editor</div>
+        <div class="tool-sub">Multi-Photo Layout</div>
+      </button>
+
+      <!-- 5. Voter ID PDF Cropper -->
+      <button class="tool-btn" onclick="openSingleTab(this, 'https://tirkeykiran986-tech.github.io/voter-id-pdf-cropper/', 'tab_voterid', 'Voter ID PDF Cropper')">
+        <span class="status-dot" title="Tab Status"></span>
+        <div class="icon-box">🗳️</div>
+        <div class="tool-title">Voter ID PDF Cropper</div>
+        <div class="tool-sub">e-EPIC Card Cutter</div>
+      </button>
+
+      <!-- 6. Bill Generator -->
+      <button class="tool-btn" onclick="openSingleTab(this, 'https://tirkeykiran986-tech.github.io/JITENDRA-NETZONE-BILL-RECEIPT-GENERATOR/', 'tab_billgen', 'Bill Generator')">
+        <span class="status-dot" title="Tab Status"></span>
+        <div class="icon-box">🧾</div>
+        <div class="tool-title">Bill Generator</div>
+        <div class="tool-sub">Customer Slip & Receipt</div>
+      </button>
+    </main>
+  </div>
 
   <div id="toast" class="toast"></div>
 
   <script>
+    const VALID_ID = "8340527202";
+    const VALID_PASS = "8340527202";
+    const STORAGE_KEY = "jitendra_netzone_daily_auth";
+
+    // Live Clock & Dynamic Greeting
+    function updateClockAndGreeting() {
+      const now = new Date();
+      const clockEl = document.getElementById("liveClock");
+      const greetEl = document.getElementById("greetingText");
+      if (clockEl) {
+        clockEl.textContent = now.toLocaleTimeString("en-IN", { hour12: true });
+      }
+      if (greetEl) {
+        const hr = now.getHours();
+        if (hr < 12) greetEl.textContent = "☀️ GOOD MORNING, JITENDRA JI";
+        else if (hr < 17) greetEl.textContent = "🌤️ GOOD AFTERNOON, JITENDRA JI";
+        else greetEl.textContent = "🌙 GOOD EVENING, JITENDRA JI";
+      }
+    }
+    setInterval(updateClockAndGreeting, 1000);
+    updateClockAndGreeting();
+
+    // 3D Tilt & Cursor Spotlight on Login Card
+    const loginCard = document.getElementById("loginCard");
+    const spotlight = document.getElementById("cardSpotlight");
+
+    loginCard.addEventListener("mousemove", (e) => {
+      const rect = loginCard.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -6;
+      const rotateY = ((x - centerX) / centerX) * 6;
+
+      loginCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      spotlight.style.setProperty("--mx", `${x}px`);
+      spotlight.style.setProperty("--my", `${y}px`);
+    });
+
+    loginCard.addEventListener("mouseleave", () => {
+      loginCard.style.transform = "rotateX(0deg) rotateY(0deg)";
+    });
+
+    // Get today's date string in YYYY-MM-DD (local time)
+    function getTodayDateString() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, "0");
+      const day = String(now.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    // Check if user already logged in today
+    function checkDailyAuth() {
+      const savedDate = localStorage.getItem(STORAGE_KEY);
+      const today = getTodayDateString();
+      document.getElementById("todayBadge").textContent = `📅 ${today}`;
+
+      if (savedDate === today) {
+        showDashboard();
+      } else {
+        showLogin();
+      }
+    }
+
+    function showDashboard() {
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("dashboard").style.display = "flex";
+    }
+
+    function showLogin() {
+      document.getElementById("dashboard").style.display = "none";
+      document.getElementById("loginScreen").style.display = "flex";
+      loginCard.classList.remove("unlocked", "shake");
+      document.getElementById("vaultIcon").textContent = "🛡️";
+      document.getElementById("unlockBtn").innerHTML = "<span>🚀 UNLOCK WORKSPACE</span>";
+      document.getElementById("userId").value = "";
+      document.getElementById("userPass").value = "";
+      const banner = document.getElementById("statusBanner");
+      banner.textContent = "";
+      banner.classList.remove("success");
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const idInput = document.getElementById("userId").value.trim();
+      const passInput = document.getElementById("userPass").value.trim();
+      const banner = document.getElementById("statusBanner");
+      const vaultIcon = document.getElementById("vaultIcon");
+      const unlockBtn = document.getElementById("unlockBtn");
+
+      if (idInput === VALID_ID && passInput === VALID_PASS) {
+        localStorage.setItem(STORAGE_KEY, getTodayDateString());
+        loginCard.classList.add("unlocked");
+        vaultIcon.textContent = "🔓";
+        unlockBtn.innerHTML = "<span>✅ ACCESS GRANTED...</span>";
+        banner.textContent = "Identity Verified! Launching Jitendra Netzone...";
+        banner.classList.add("success");
+
+        setTimeout(() => {
+          showDashboard();
+          showToast("✅ Swagat hai Jitendra Ji! Aaj ke liye portal unlock ho gaya.");
+        }, 650);
+      } else {
+        banner.classList.remove("success");
+        banner.textContent = "⚠️ Access Denied! Galat ID ya Passkey.";
+        loginCard.classList.remove("shake");
+        void loginCard.offsetWidth;
+        loginCard.classList.add("shake");
+      }
+    }
+
+    function lockPortal() {
+      localStorage.removeItem(STORAGE_KEY);
+      showLogin();
+      showToast("🔒 Portal lock kar diya gaya hai.");
+    }
+
+    function togglePassword() {
+      const passField = document.getElementById("userPass");
+      passField.type = passField.type === "password" ? "text" : "password";
+    }
+
     // Track open window references to prevent opening duplicate tabs
     const openedTabs = {};
     let toastTimer;
@@ -399,6 +993,9 @@
         }
       });
     }, 1500);
+
+    // Run check on page load
+    checkDailyAuth();
   </script>
 </body>
 </html>
