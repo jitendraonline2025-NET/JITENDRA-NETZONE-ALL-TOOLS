@@ -101,7 +101,7 @@
       position: relative;
       width: 100%;
       border-radius: 30px;
-      padding: 2px; /* Animated gradient border thickness */
+      padding: 2px;
       background: linear-gradient(135deg, rgba(59, 130, 246, 0.65), rgba(139, 92, 246, 0.3), rgba(6, 182, 212, 0.65));
       box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.85), 0 0 40px rgba(59, 130, 246, 0.18);
       transition: transform 0.18s ease-out, box-shadow 0.3s ease;
@@ -137,7 +137,6 @@
       overflow: hidden;
     }
 
-    /* Interactive Mouse Spotlight inside card */
     .card-spotlight {
       position: absolute;
       inset: 0;
@@ -146,7 +145,6 @@
       transition: opacity 0.3s ease;
     }
 
-    /* Top Status Bar inside Login */
     .terminal-bar {
       display: flex;
       align-items: center;
@@ -182,7 +180,6 @@
       100% { transform: scale(0.95); opacity: 1; }
     }
 
-    /* Rotating Biometric / Vault Emblem */
     .vault-emblem {
       position: relative;
       width: 84px;
@@ -266,7 +263,6 @@
       margin-bottom: 24px;
     }
 
-    /* Floating Futuristic Inputs */
     .field-group {
       position: relative;
       margin-bottom: 16px;
@@ -339,7 +335,6 @@
       color: #ffffff;
     }
 
-    /* Animated Launch Button */
     .unlock-btn {
       position: relative;
       width: 100%;
@@ -497,14 +492,14 @@
       margin-top: 6px;
     }
 
-    /* Square Buttons Grid (3x2 on desktop) */
+    /* Square Buttons Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(3, 195px);
+      grid-template-columns: repeat(auto-fit, minmax(195px, 195px));
       justify-content: center;
       gap: 22px;
       width: 100%;
-      max-width: 720px;
+      max-width: 900px;
     }
 
     /* Square Button Styling */
@@ -533,12 +528,13 @@
       animation: popIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .tool-btn:nth-child(1) { animation-delay: 0.06s; --accent: #3b82f6; --glow: rgba(59, 130, 246, 0.45); }
-    .tool-btn:nth-child(2) { animation-delay: 0.12s; --accent: #10b981; --glow: rgba(16, 185, 129, 0.45); }
-    .tool-btn:nth-child(3) { animation-delay: 0.18s; --accent: #f59e0b; --glow: rgba(245, 158, 11, 0.45); }
-    .tool-btn:nth-child(4) { animation-delay: 0.24s; --accent: #ec4899; --glow: rgba(236, 72, 153, 0.45); }
-    .tool-btn:nth-child(5) { animation-delay: 0.30s; --accent: #8b5cf6; --glow: rgba(139, 92, 246, 0.45); }
-    .tool-btn:nth-child(6) { animation-delay: 0.36s; --accent: #06b6d4; --glow: rgba(6, 182, 212, 0.45); }
+    .tool-btn:nth-child(1) { animation-delay: 0.05s; --accent: #3b82f6; --glow: rgba(59, 130, 246, 0.45); }
+    .tool-btn:nth-child(2) { animation-delay: 0.10s; --accent: #f97316; --glow: rgba(249, 115, 22, 0.45); }
+    .tool-btn:nth-child(3) { animation-delay: 0.15s; --accent: #10b981; --glow: rgba(16, 185, 129, 0.45); }
+    .tool-btn:nth-child(4) { animation-delay: 0.20s; --accent: #f59e0b; --glow: rgba(245, 158, 11, 0.45); }
+    .tool-btn:nth-child(5) { animation-delay: 0.25s; --accent: #ec4899; --glow: rgba(236, 72, 153, 0.45); }
+    .tool-btn:nth-child(6) { animation-delay: 0.30s; --accent: #8b5cf6; --glow: rgba(139, 92, 246, 0.45); }
+    .tool-btn:nth-child(7) { animation-delay: 0.35s; --accent: #06b6d4; --glow: rgba(6, 182, 212, 0.45); }
 
     /* Shimmer Sweep Effect */
     .tool-btn::before {
@@ -777,7 +773,15 @@
         <div class="tool-sub">Stamp & Legal Draft</div>
       </button>
 
-      <!-- 2. Jharsewa Cloud Register -->
+      <!-- 2. Multiple Agreement Maker -->
+      <button class="tool-btn" onclick="openSingleTab(this, 'https://jitendraonline2025-net.github.io/MULTI-TEMPLATE-AGREEMENT-MAKER/', 'tab_multiagreement', 'Multiple Agreement Maker')">
+        <span class="status-dot" title="Tab Status"></span>
+        <div class="icon-box">📑</div>
+        <div class="tool-title">Multiple Agreement Maker</div>
+        <div class="tool-sub">Multi-Template Drafts</div>
+      </button>
+
+      <!-- 3. Jharsewa Cloud Register -->
       <button class="tool-btn" onclick="openSingleTab(this, 'https://tirkeykiran986-tech.github.io/JHARSEWA-REGISTER-RECORD-JITENDRA-NETZONE/', 'tab_jharsewa', 'Jharsewa Cloud Register')">
         <span class="status-dot" title="Tab Status"></span>
         <div class="icon-box">☁️</div>
@@ -785,7 +789,7 @@
         <div class="tool-sub">Slip & Record Sync</div>
       </button>
 
-      <!-- 3. Passport Photo Maker -->
+      <!-- 4. Passport Photo Maker -->
       <button class="tool-btn" onclick="openSingleTab(this, 'https://tirkeykiran986-tech.github.io/passport_photo/', 'tab_passport', 'Passport Photo Maker')">
         <span class="status-dot" title="Tab Status"></span>
         <div class="icon-box">🪪</div>
@@ -793,7 +797,7 @@
         <div class="tool-sub">Instant Crop & Print</div>
       </button>
 
-      <!-- 4. A4 Sheet Photo Editor -->
+      <!-- 5. A4 Sheet Photo Editor -->
       <button class="tool-btn" onclick="openSingleTab(this, 'https://tirkeykiran986-tech.github.io/A4-SHEET-PHOTO-EDITOR/', 'tab_a4editor', 'A4 Sheet Photo Editor')">
         <span class="status-dot" title="Tab Status"></span>
         <div class="icon-box">🖼️</div>
@@ -801,7 +805,7 @@
         <div class="tool-sub">Multi-Photo Layout</div>
       </button>
 
-      <!-- 5. Voter ID PDF Cropper -->
+      <!-- 6. Voter ID PDF Cropper -->
       <button class="tool-btn" onclick="openSingleTab(this, 'https://tirkeykiran986-tech.github.io/voter-id-pdf-cropper/', 'tab_voterid', 'Voter ID PDF Cropper')">
         <span class="status-dot" title="Tab Status"></span>
         <div class="icon-box">🗳️</div>
@@ -809,7 +813,7 @@
         <div class="tool-sub">e-EPIC Card Cutter</div>
       </button>
 
-      <!-- 6. Bill Generator -->
+      <!-- 7. Bill Generator -->
       <button class="tool-btn" onclick="openSingleTab(this, 'https://tirkeykiran986-tech.github.io/JITENDRA-NETZONE-BILL-RECEIPT-GENERATOR/', 'tab_billgen', 'Bill Generator')">
         <span class="status-dot" title="Tab Status"></span>
         <div class="icon-box">🧾</div>
@@ -985,7 +989,15 @@
     // Automatically remove green dot if user closes that tab
     setInterval(() => {
       const buttons = document.querySelectorAll(".tool-btn");
-      const keys = ["tab_agreement", "tab_jharsewa", "tab_passport", "tab_a4editor", "tab_voterid", "tab_billgen"];
+      const keys = [
+        "tab_agreement",
+        "tab_multiagreement",
+        "tab_jharsewa",
+        "tab_passport",
+        "tab_a4editor",
+        "tab_voterid",
+        "tab_billgen"
+      ];
       keys.forEach((key, index) => {
         if (openedTabs[key] && openedTabs[key].closed) {
           delete openedTabs[key];
