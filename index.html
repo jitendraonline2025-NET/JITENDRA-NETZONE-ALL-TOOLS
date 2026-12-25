@@ -492,14 +492,14 @@
       margin-top: 6px;
     }
 
-    /* Square Buttons Grid (4x2 on wide screens) */
+    /* Square Buttons Grid (3x3 symmetrical grid on desktop) */
     .grid {
       display: grid;
-      grid-template-columns: repeat(4, 195px);
+      grid-template-columns: repeat(3, 195px);
       justify-content: center;
       gap: 22px;
       width: 100%;
-      max-width: 900px;
+      max-width: 720px;
     }
 
     /* Square Button Styling */
@@ -528,14 +528,15 @@
       animation: popIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .tool-btn:nth-child(1) { animation-delay: 0.05s; --accent: #3b82f6; --glow: rgba(59, 130, 246, 0.45); }
-    .tool-btn:nth-child(2) { animation-delay: 0.10s; --accent: #f97316; --glow: rgba(249, 115, 22, 0.45); }
-    .tool-btn:nth-child(3) { animation-delay: 0.15s; --accent: #10b981; --glow: rgba(16, 185, 129, 0.45); }
-    .tool-btn:nth-child(4) { animation-delay: 0.20s; --accent: #f59e0b; --glow: rgba(245, 158, 11, 0.45); }
-    .tool-btn:nth-child(5) { animation-delay: 0.25s; --accent: #ec4899; --glow: rgba(236, 72, 153, 0.45); }
-    .tool-btn:nth-child(6) { animation-delay: 0.30s; --accent: #8b5cf6; --glow: rgba(139, 92, 246, 0.45); }
-    .tool-btn:nth-child(7) { animation-delay: 0.35s; --accent: #06b6d4; --glow: rgba(6, 182, 212, 0.45); }
-    .tool-btn:nth-child(8) { animation-delay: 0.40s; --accent: #14b8a6; --glow: rgba(20, 184, 166, 0.45); }
+    .tool-btn:nth-child(1) { animation-delay: 0.04s; --accent: #3b82f6; --glow: rgba(59, 130, 246, 0.45); }
+    .tool-btn:nth-child(2) { animation-delay: 0.08s; --accent: #f97316; --glow: rgba(249, 115, 22, 0.45); }
+    .tool-btn:nth-child(3) { animation-delay: 0.12s; --accent: #10b981; --glow: rgba(16, 185, 129, 0.45); }
+    .tool-btn:nth-child(4) { animation-delay: 0.16s; --accent: #f59e0b; --glow: rgba(245, 158, 11, 0.45); }
+    .tool-btn:nth-child(5) { animation-delay: 0.20s; --accent: #ec4899; --glow: rgba(236, 72, 153, 0.45); }
+    .tool-btn:nth-child(6) { animation-delay: 0.24s; --accent: #8b5cf6; --glow: rgba(139, 92, 246, 0.45); }
+    .tool-btn:nth-child(7) { animation-delay: 0.28s; --accent: #06b6d4; --glow: rgba(6, 182, 212, 0.45); }
+    .tool-btn:nth-child(8) { animation-delay: 0.32s; --accent: #14b8a6; --glow: rgba(20, 184, 166, 0.45); }
+    .tool-btn:nth-child(9) { animation-delay: 0.36s; --accent: #eab308; --glow: rgba(234, 179, 8, 0.45); }
 
     /* Shimmer Sweep Effect */
     .tool-btn::before {
@@ -658,13 +659,6 @@
     @keyframes popIn {
       from { opacity: 0; transform: translateY(24px) scale(0.92); }
       to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @media (max-width: 880px) {
-      .grid {
-        grid-template-columns: repeat(3, 195px);
-        max-width: 650px;
-      }
     }
 
     @media (max-width: 680px) {
@@ -835,6 +829,14 @@
         <div class="icon-box">🌳</div>
         <div class="tool-title">Vanshawali Nirman</div>
         <div class="tool-sub">Genealogy & Family Tree</div>
+      </button>
+
+      <!-- 9. Multi PDF Cropper -->
+      <button class="tool-btn" onclick="openSingleTab(this, 'https://jitendraonline2025-net.github.io/MULTI-PDF-CROPPER/', 'tab_multipdfcropper', 'Multi PDF Cropper')">
+        <span class="status-dot" title="Tab Status"></span>
+        <div class="icon-box">✂️</div>
+        <div class="tool-title">Multi PDF Cropper</div>
+        <div class="tool-sub">PVC Front & Back Print</div>
       </button>
     </main>
   </div>
@@ -1013,7 +1015,8 @@
         "tab_a4editor",
         "tab_voterid",
         "tab_billgen",
-        "tab_vanshawali"
+        "tab_vanshawali",
+        "tab_multipdfcropper"
       ];
       keys.forEach((key, index) => {
         if (openedTabs[key] && openedTabs[key].closed) {
